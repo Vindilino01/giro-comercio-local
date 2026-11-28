@@ -31,7 +31,41 @@ entra no Git.
 
 ---
 
-## 2. Abrir o cliente de linha de comando
+## 2. O caminho mais seguro: o explorador visual
+
+**Caminho:**
+```
+C:\Users\CPU\Desktop\Projeto A3 - Analise de Dados e Big Data\docs\banco.html
+```
+
+**O que fazer:** duplo clique. Abre no navegador, sem terminal, sem
+senha, sem internet.
+
+Mostra as 33 relações (28 tabelas e 5 views materializadas) numa lista à
+esquerda. Clique numa tabela e aparece:
+
+- as **colunas** com tipo, se aceita nulo e o valor padrão
+- quais são **chave primária** (marcadas com ◆)
+- as **constraints**, e as chaves estrangeiras apontando para onde
+- os **índices** com o tamanho de cada um
+- uma **amostra de 5 linhas** reais
+
+**O que dizer:** *"isto é um retrato do catálogo, gerado do próprio
+PostgreSQL. A estrutura é a real; a amostra são 5 linhas de cada tabela."*
+
+> **Limite, e é honesto dizer:** é um retrato, não consulta ao vivo. A
+> data da geração está no topo da página. Para dado ao vivo, o caminho é
+> o `psql` da seção 3.
+
+Para regerar depois de qualquer mudança no banco:
+
+```powershell
+python src\gerar_explorador.py
+```
+
+---
+
+## 3. Abrir o cliente de linha de comando
 
 O `psql` vem com o PostgreSQL instalado, mas **não está no PATH**. Use o
 caminho completo:
@@ -52,7 +86,7 @@ O prompt muda para `giro=#`. Você está dentro do banco.
 
 ---
 
-## 3. Os cinco comandos que respondem "mostre o banco"
+## 4. Os cinco comandos que respondem "mostre o banco"
 
 ### 3.1 Ver os schemas e o tamanho de cada camada
 
@@ -125,7 +159,7 @@ painel (R$ 259.577,64), só sem a formatação brasileira.
 
 ---
 
-## 4. O MER — Modelo Entidade-Relacionamento
+## 5. O MER - Modelo Entidade-Relacionamento
 
 Três desenhos, todos **gerados do catálogo do banco** por
 `src/gerar_mer.py`. Não foram desenhados à mão: se uma migration mudar, o
@@ -157,7 +191,7 @@ O que procurar no desenho:
 
 ---
 
-## 5. O diagrama de casos de uso
+## 6. O diagrama de casos de uso
 
 `docs/casos-de-uso.svg` (e `.png`).
 
@@ -175,7 +209,7 @@ Para regerar: `python src\gerar_casos_uso.py`
 
 ---
 
-## 6. Se ela quiser ver uma interface gráfica
+## 7. Se ela quiser ver uma interface gráfica
 
 O projeto **não depende** de pgAdmin ou DBeaver, mas se ela preferir
 uma janela em vez de linha de comando:
@@ -203,9 +237,22 @@ do `psql`, com clique em vez de comando.
 
 ---
 
-## 7. Roteiro de 3 minutos
+## 8. Roteiro de 3 minutos
 
-Se ela disser "me mostra o banco", esta é a ordem que funciona:
+Se ela disser "me mostra o banco", esta é a ordem que funciona. Há dois
+caminhos: **visual** (sem risco) e **ao vivo** (mais forte).
+
+### Caminho visual — duplo clique, sem terminal
+
+| # | Ação | O que prova |
+|---|---|---|
+| 1 | abrir `docs/banco.html` | o banco tem interface própria |
+| 2 | clicar em `prata.venda` | 545.093 linhas, 16 colunas, PK e FKs |
+| 3 | clicar em `ouro.mv_sugestao_compra` | a view que alimenta o painel |
+| 4 | abrir `docs/mer-prata.svg` | o desenho é o banco, não uma versão ideal |
+| 5 | abrir `docs/casos-de-uso.svg` | cada caso tem controle na tela |
+
+### Caminho ao vivo — no `psql`
 
 | # | Ação | O que prova |
 |---|---|---|
@@ -213,15 +260,16 @@ Se ela disser "me mostra o banco", esta é a ordem que funciona:
 | 2 | `\d+ prata.venda` | tem tipo, chave, índice, partição |
 | 3 | `\dm ouro.*` | existem 5 views materializadas |
 | 4 | `select count(*) from prata.item_venda;` | 4.159.608 linhas reais |
-| 5 | `select sum(valor_compra_sugerido) from ouro.mv_sugestao_compra;` | o número do painel |
-| 6 | abrir `docs/mer-prata.svg` | o desenho é o banco, não uma versão ideal |
-| 7 | abrir `docs/casos-de-uso.svg` | cada caso tem controle na tela |
+| 5 | `select round(sum(valor_compra_sugerido)::numeric,2) from ouro.mv_sugestao_compra;` | o número do painel |
 
-O passo 5 é o mais forte. Ele liga a tela ao banco na frente dela.
+**O passo 5 é o mais forte.** Ele liga a tela ao banco na frente dela.
+
+> Se o terminal der qualquer problema, o explorador visual já mostrou
+> tudo. Não há necessidade de digitar SQL na frente da banca.
 
 ---
 
-## 8. Números para ter na ponta da língua
+## 9. Números para ter na ponta da língua
 
 Medidos agora, não estimados:
 
@@ -248,7 +296,7 @@ Medidos agora, não estimados:
 
 ---
 
-## 9. Se algo falhar
+## 10. Se algo falhar
 
 | Sintoma | Causa | Correção |
 |---|---|---|
@@ -260,7 +308,7 @@ Medidos agora, não estimados:
 
 ---
 
-## 10. O que não existe, e é honesto dizer
+## 11. O que não existe, e é honesto dizer
 
 - **Não há interface de usuário para o banco** além do painel e do
   relatório. O banco é operado por SQL e por scripts. pgAdmin/DBeaver

@@ -41,7 +41,27 @@ https://vindilino01.github.io/giro-comercio-local/
 
 ---
 
-## 2. O banco de dados ao vivo (o que ela pediu)
+## 2. O banco de dados — DOIS caminhos
+
+### 2.1 Sem risco: o explorador visual
+
+**Caminho:**
+```
+C:\Users\CPU\Desktop\Projeto A3 - Analise de Dados e Big Data\docs\banco.html
+```
+
+**O que fazer:** duplo clique. Sem terminal, sem senha, sem internet.
+
+**O que ela vê:** as 33 relações na lateral com contagem de linhas.
+Clique em qualquer uma. Aparecem as colunas com tipo, as chaves primárias
+marcadas, as constraints com as FKs, os índices e 5 linhas de amostra.
+
+**O que dizer:** *"este é um retrato do catálogo, gerado do próprio
+PostgreSQL. A estrutura é a real; a amostra são 5 linhas de cada tabela."*
+
+**Também no site:** https://vindilino01.github.io/giro-comercio-local/banco.html
+
+### 2.2 Ao vivo: o `psql`
 
 **Abra o PowerShell e cole:**
 
@@ -181,16 +201,29 @@ falhar.
 
 ## Roteiro de 3 minutos
 
+**Caminho visual (recomendado):**
+
 | # | Ação | O que prova |
 |---|---|---|
-| 1 | Abrir `painel.html` | a interface existe e funciona |
-| 2 | `\dt prata.*` | 15 tabelas normalizadas |
-| 3 | `\d+ prata.venda` | o banco tem tipo, chave, índice, partição |
-| 4 | A consulta do total | o número da tela sai do banco |
-| 5 | Abrir `mer-prata.svg` | o desenho é o banco, não uma versão ideal |
-| 6 | Abrir `casos-de-uso.svg` | cada caso tem controle na tela |
+| 1 | Abrir `banco.html` | o banco tem interface própria |
+| 2 | Clicar em `prata.venda` | 545.093 linhas, 16 colunas, PK e FKs |
+| 3 | Clicar em `ouro.mv_sugestao_compra` | a view que alimenta o painel |
+| 4 | Abrir `mer-prata.svg` | o desenho é o banco real |
+| 5 | Abrir `casos-de-uso.svg` | cada caso tem controle na tela |
 
-O passo 4 é o mais forte. Ele liga a tela ao banco na frente dela.
+**Caminho ao vivo (se ela quiser ver SQL rodando):**
+
+| # | Ação | O que prova |
+|---|---|---|
+| 1 | `\dt prata.*` | 15 tabelas normalizadas |
+| 2 | `\d+ prata.venda` | tipo, chave, índice, partição |
+| 3 | `\dm ouro.*` | 5 views materializadas |
+| 4 | A consulta do total | o número da tela sai do banco |
+
+O passo 4 do caminho ao vivo é o mais forte. Ele liga a tela ao banco na
+frente dela.
+
+**Se o terminal der qualquer problema, o explorador já mostrou tudo.**
 
 ---
 
