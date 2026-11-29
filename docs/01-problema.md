@@ -8,8 +8,8 @@ sentidos. Os dois custam dinheiro.
 
 **Comprar de menos.** O produto acaba na quarta-feira. O cliente leva o resto da
 cesta para outro lugar, e a venda não volta no dia seguinte. No varejo alimentar
-brasileiro a falta fica entre 10% e 12% (Neogrid, 2020–2024). A média global é
-8,3% (Nielsen). O problema é estrutural do setor.
+brasileiro a falta fica entre 10% e 12% (Neogrid, 2020–2026). A média mundial é
+8,3% (Gruen, Corsten e Bharadwaj, 2002). O problema é estrutural do setor.
 
 **Comprar de mais.** O produto fica parado. No não perecível, o dinheiro não
 gira. No perecível, vira lixo: o custo já foi pago e a receita nunca acontece. A
@@ -111,15 +111,16 @@ de promoção (Q09).
 | Acurácia de contagem | 1 − \|contado − sistema\| / sistema | Q06 | ≥ 95% |
 | OTIF | % de entregas no prazo e completas | Q08 | monitorar |
 
-O baseline de 8,62% não é arbitrário. A Nielsen mede 8,3% no varejo alimentar
-brasileiro, e o dataset foi calibrado para esse patamar. É conservador: a Neogrid
-reporta 10–12%, e o dataset está abaixo.
+O baseline de 8,62% não é arbitrário. O estudo de referência do setor mede
+8,3% de falta média no mundo (Gruen, Corsten e Bharadwaj, 2002). O dataset
+foi calibrado para esse patamar. É conservador: a Neogrid reporta 10–12% no
+Brasil, e o dataset está abaixo.
 
 Três números parecidos, com significados diferentes:
 
 | Número | O que é | Janela |
 |---|---|---|
-| 8,3% | benchmark de mercado (Nielsen) | referência externa |
+| 8,3% | benchmark mundial (Gruen, Corsten e Bharadwaj, 2002) | referência externa |
 | 8,62% | falta medida no dataset | 24 meses |
 | 8,77% | falta medida no dataset | 12 meses (janela da Q01) |
 

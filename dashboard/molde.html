@@ -2369,9 +2369,10 @@ details.rules > summary:hover { color: var(--green-deep); }
       nenhum foi digitado à mão.
     </p>
     <p>
-      Os dados são <b>simulados</b>, calibrados com números públicos do setor
-      (8,3% de falta, Nielsen; 10–12% no Brasil, Neogrid). Não existe cliente,
-      loja ou fornecedor real nesta página.
+      Os dados são <b>simulados</b>: gerados por código, não coletados de
+      nenhuma loja. Os parâmetros foram calibrados com números públicos do
+      setor (8,3% de falta no mundo, Gruen/Corsten/Bharadwaj 2002; 10–12% no
+      Brasil, Neogrid). As lojas, os produtos e os fornecedores são fictícios.
     </p>
     <p class="foot__right" id="foot-meta"></p>
   </footer>
@@ -3755,7 +3756,7 @@ function renderPerda(agg) {
   el("ruptura-taxa").textContent = fmtPct(rup.taxa_pct, 2);
   el("ruptura-meta").innerHTML =
     `O produto estava em falta em <b>${fmtPct(rup.taxa_pct, 2)}</b> das vezes que ` +
-    `conferimos. A média do setor é 8,3% (Nielsen) e 10–12% no Brasil (Neogrid).`;
+    `conferimos. A média mundial é 8,3% (Gruen et al., 2002) e 10–12% no Brasil (Neogrid).`;
 
   const rec = DADOS.reconstrucao.filter((x) => x.loja_id === estado.loja);
   const recon = rec.find((x) => x.fonte_demanda === "reconstruida") || { linhas: 0, pct: 0 };

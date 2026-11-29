@@ -106,11 +106,16 @@ class Parametros:
     # ruptura e justamente o fenomeno que o Giro trata.
     #
     # CALIBRACAO CONTRA BENCHMARK REAL (secao 4.2 do relatorio):
-    #   - media global de ruptura no varejo: 8,3% (Nielsen)
-    #   - varejo alimentar brasileiro: 10% a 12% (Neogrid, 2020-2024;
-    #     ABRAPPE)
+    #   - media mundial de ruptura no varejo: 8,3%
+    #     (Gruen, Corsten e Bharadwaj, 2002 - GMA/FMI/CIES; 661 lojas,
+    #      32 categorias, 71 mil consumidores, 29 paises)
+    #   - varejo alimentar brasileiro: 10% a 12% (Neogrid, 2020-2026)
+    #
+    # A fonte do 8,3% e o estudo academico da GMA, NAO a Nielsen. A Nielsen
+    # mede ruptura no Brasil, mas o numero 8,3% e do estudo de 2002 e vinha
+    # sendo atribuido a ela por engano em todo o projeto.
     # O dataset produz ~8,3% de SKU-dia em ruptura, portanto igual a
-    # media global e CONSERVADOR em relacao ao Brasil. Isso e
+    # media mundial e CONSERVADOR em relacao ao Brasil. Isso e
     # proposital: com um numero mais agressivo, a simulacao pareceria
     # exagerada; com um numero menor, o problema pareceria trivial.
     ponto_reposicao_dias: float = 14.0   # repoe com ~14 dias de demanda
