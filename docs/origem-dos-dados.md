@@ -1,15 +1,5 @@
 # De onde vêm os dados — e por que as lojas não existem
 
-> **A pergunta que a banca fez.** "Se são dados públicos, como eles são
-> simulados? E essas lojas não existem?"
->
-> A resposta curta: **os dados não são públicos. São simulados.** O que é
-> público são os *números de referência* que usamos para calibrar a
-> simulação. São coisas diferentes, e a frase do rodapé do painel
-> confundia as duas. Este documento separa.
-
----
-
 ## 1. A distinção, em uma tabela
 
 | | O que é | De onde vem | Exemplo |
