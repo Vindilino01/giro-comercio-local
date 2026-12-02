@@ -11,7 +11,14 @@ from pathlib import Path
 import pymupdf
 
 RAIZ = Path(__file__).parent.parent
-PDF = RAIZ / "docs" / "relatorio-final.pdf"
+PDF = Path.home() / "Desktop" / "Relatorio e Pitch - fora do repositorio" / "relatorio-final.pdf"
+if not PDF.exists():
+    PDF = RAIZ / "docs" / "relatorio-final.pdf"
+
+if not PDF.exists():
+    print(f"relatorio-final.pdf nao encontrado em {PDF.parent}")
+    print("  (o relatorio saiu do repositorio; rode isto so ao conferir a versao final)")
+    raise SystemExit(0)
 
 # (padrao, o que significa, valor correto)
 PROIBIDOS = [

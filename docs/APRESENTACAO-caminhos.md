@@ -146,34 +146,40 @@ Os 14 casos são exatamente os controles que existem na tela.
 
 ---
 
-## 5. O relatório (Word e PDF)
+## 5. O relatório (Word e PDF) — fora do repositório
 
-**Word (editável):**
+Os dois **não estão no projeto nem no site**. Foram refeitos fora dele, e um
+arquivo antigo publicado ao lado do painel passaria a ser a versão "oficial".
+
+Se precisar reabrir a versão antiga, ela está em:
+
 ```
-...\docs\relatorio-final.docx
+C:\Users\CPU\Desktop\Relatorio e Pitch - fora do repositorio\
 ```
 
-**PDF (para ler ou projetar):**
+Para gerar uma versão nova a partir dos markdowns do projeto:
+
+```powershell
+python src\relatorio_docx.py
+pwsh scripts\atualizar_sumario.ps1
 ```
-...\docs\relatorio-final.pdf
-```
 
-O PDF tem **50 páginas**, incluindo o **Apêndice B** com os diagramas em
-páginas deitadas (páginas 44 a 47).
-
-**Se ela quiser a versão para imprimir:** o PDF.
-
-**Se ela quiser comentar:** o `.docx`.
+O `.docx` sai em `docs/`. Exporte o PDF pelo Word e **mova os dois para fora
+de `docs/`** — o site só publica o painel e o banco.
 
 ---
 
-## 6. O pitch
+## 6. O pitch — fora do repositório
+
+O `pitch.pdf` e o roteiro de fala também saíram do projeto, pelo mesmo motivo
+do relatório. A versão antiga está em:
 
 ```
-...\docs\pitch.pdf
+C:\Users\CPU\Desktop\Relatorio e Pitch - fora do repositorio\
 ```
 
-12 slides, 16:9.
+O gerador continua no projeto (`src/pitch_pdf.py`), se quiser reconstruir a
+partir dos dados atuais.
 
 ---
 
@@ -265,12 +271,13 @@ tem:** são 43 partições por tabela particionada. 2 tabelas lógicas
 ```powershell
 cd "C:\Users\CPU\Desktop\Projeto A3 - Analise de Dados e Big Data"
 start docs\painel.html
+start docs\banco.html
 start docs\mer-prata.svg
 start docs\casos-de-uso.svg
-start docs\relatorio-final.pdf
 .\scripts\pg.ps1 start
 & 'C:\Program Files\PostgreSQL\18\bin\psql.exe' -h 127.0.0.1 -p 5433 -U postgres -d giro
 ```
 
-Isso abre o painel, os dois diagramas, o relatório e entra no banco, na
-ordem em que você vai mostrar.
+Isso abre o painel, o explorador do banco, os dois diagramas e entra no
+banco, na ordem em que você vai mostrar. O relatório e o pitch não entram:
+eles vivem fora do repositório.

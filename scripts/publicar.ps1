@@ -175,7 +175,7 @@ Write-Host ""
 if ($pronto) {
     Write-Host "Publicado: $url" -ForegroundColor Green
     Write-Host "Painel:    ${url}painel.html" -ForegroundColor Green
-    Write-Host "Word:      ${url}relatorio-final.docx" -ForegroundColor Green
+    Write-Host "Banco:     ${url}banco.html" -ForegroundColor Green
 } else {
     Write-Host "Push concluido. O Pages ainda esta compilando." -ForegroundColor Yellow
     Write-Host "  Acompanhe em: https://github.com/$Dono/$Nome/actions" -ForegroundColor Gray

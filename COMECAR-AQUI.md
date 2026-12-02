@@ -41,44 +41,7 @@ Não é um diagrama — é uma tela que responde "o que comprar hoje".
 
 ---
 
-## 2. O relatório (10 min) — a leitura
-
-Abra **`docs/relatorio-final.docx`** (45 páginas) ou o PDF ao lado dele.
-
-Não leia tudo. Leia nesta ordem:
-
-| Página | O que procurar |
-|---|---|
-| **1** | Capa. Se estiver escrito "integrantes não informados", é porque o grupo ainda não preencheu `docs/integrantes.md`. |
-| **2** | Sumário. As seções 4.1 a 4.7 são exatamente o que o edital pede. |
-| **4** | **Os dois diferenciais.** É a tese do trabalho em uma página. |
-| **12** | **Matriz de decisão.** 8 bancos comparados, 7 critérios com peso, nota final 4,65. Confira a aritmética: é isto que o professor vai fazer. |
-| **20-25** | **Modelagem.** Diagrama conceitual, o `EXCLUDE USING gist` que impede faixas de preço sobrepostas, e a explicação honesta de que o histórico de preço tem só uma faixa por SKU. |
-| **36-37** | **Tabela de recall.** 17 regras, quantos defeitos cada uma pegou, e a explicação dos casos fora da curva. |
-| **42-45** | **As 11 consultas** com resultado real e tempo de execução. |
-| **50** | **Seção 4.7.** Aqui o trabalho admite onde falha. Leia com atenção — é a parte que separa projeto honesto de propaganda. |
-| **65** | **Referências.** |
-
----
-
-## 3. O pitch (5 min) — a apresentação
-
-Abra **`docs/pitch.pdf`** (12 slides, 16:9).
-
-É o que vocês vão projetar. O roteiro de fala está em
-**`docs/pitch-roteiro.md`**, com marcação de tempo por fala (10 minutos ÷
-7 pessoas ≈ 85 segundos cada).
-
-Os slides que importam:
-
-- **3**: os 5 Vs do diagnóstico (com o volume real: 6,36M de linhas)
-- **6**: a arquitetura em três camadas (bronze → prata → ouro)
-- **7**: os três números que **não** são 100% — e por que isso é bom
-- **10**: o cenário 100× com o benchmark medido
-
----
-
-## 4. O banco de dados (5 min) — o que está por baixo
+## 2. O banco de dados (5 min) — o que está por baixo
 
 O PostgreSQL está rodando na porta 5433. Para abrir uma sessão:
 
@@ -115,7 +78,7 @@ essas views. Se você mudar um preço no banco e regerar o painel, o número mud
 
 ---
 
-## 5. As verificações (5 min) — a prova de que funciona
+## 3. As verificações (5 min) — a prova de que funciona
 
 Cada comando abaixo imprime OK ou o erro. Rode na pasta do projeto:
 
@@ -138,29 +101,32 @@ daquela loja** do total. É a funcionalidade que o relatório promete na seção
 
 ---
 
-## 6. Se algo der errado
+## 4. Se algo der errado
 
 | Problema | O que fazer |
 |---|---|
 | O painel abre em branco | Use Edge ou Chrome. Firefox antigo não suporta os recursos de CSS usados. |
 | `pg_isready` diz que não está no ar | `.\scripts\pg.ps1 start` |
 | Quer regerar o painel | `python dashboard/gerar.py` |
-| Quer regerar o Word | Preencha `docs/integrantes.md` antes, e rode `python src\relatorio_docx.py` |
+| Quer o relatório em Word | Ele sai do repositório: rode `python src\relatorio_docx.py` e mova o `.docx` para fora de `docs/` |
 | Quer tudo do zero | `python run_all.py --reset` (cerca de 30 minutos) |
 
 ---
 
 ## O que ainda falta vocês fazerem
 
-1. **`docs/integrantes.md`** — 7 nomes e RAs. Sem isso a capa sai sem
-   identificação.
+1. **`docs/integrantes.md`** — 7 nomes e RAs. Sem isso a capa do relatório sai
+   sem identificação.
 2. **`docs/autorizacao-grupo.pdf`** — o documento da professora autorizando o
    grupo de 7. Se o arquivo existir, ele entra como última página do relatório.
 
-Depois disso:
+Depois disso, para gerar o relatório (que fica **fora** do repositório):
 
 ```powershell
 python src\relatorio_docx.py
 pwsh scripts\atualizar_sumario.ps1
 python scripts\checklist.py
 ```
+
+O `.docx` e o `.pdf` saem em `docs/`. **Mova os dois para fora** antes de
+qualquer `git add -A` — o site publica só o painel e o banco.

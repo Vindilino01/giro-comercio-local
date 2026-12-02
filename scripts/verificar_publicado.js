@@ -10,6 +10,10 @@
 //      de "zero requisicao externa" nao cobriria);
 //   3. o certificado ou o redirecionamento atrasam o carregamento.
 //
+// O site publica SO O PAINEL E O BANCO. O teste tambem confere que o
+// relatorio nao voltou a ser servido: se alguem recolocar o .docx em docs/,
+// ele responde 200 e este teste falha.
+//
 // Uso: node scripts/verificar_publicado.js [url]
 
 const p = require('puppeteer-core');
@@ -85,15 +89,14 @@ function ok(nome, cond, detalhe) {
   if (!ok('sem falha de rede', falhasRede.length === 0,
     falhasRede.join(' | ') || 'nenhuma')) falhas++;
 
-  // ---- 4. o Word publicado abre? ----
+  // ---- 4. o Word NAO e mais publicado ----
+  // O relatorio saiu do repositorio. Se voltar a responder 200, alguem
+  // recolocou o arquivo e o site passaria a servir uma versao velha.
   const docx = await pg.evaluate(async (base) => {
     const r = await fetch(base + 'relatorio-final.docx', { method: 'HEAD' });
-    return { status: r.status, tipo: r.headers.get('content-type') || '', tamanho: r.headers.get('content-length') };
+    return { status: r.status };
   }, URL_BASE);
-  if (!ok('Word responde 200', docx.status === 200, String(docx.status))) falhas++;
-  if (!ok('Word com MIME de docx', /wordprocessingml/.test(docx.tipo), docx.tipo)) falhas++;
-  if (!ok('Word com tamanho plausivel', Number(docx.tamanho) > 100000,
-    docx.tamanho ? Math.round(Number(docx.tamanho) / 1024) + ' KB' : 'sem tamanho')) falhas++;
+  if (!ok('relatorio nao esta publicado', docx.status === 404, String(docx.status))) falhas++;
 
   await pg.screenshot({ path: 'logs/shots/publicado_painel.png', fullPage: false });
 

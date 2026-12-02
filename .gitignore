@@ -25,6 +25,22 @@ data/backups/
 # somam 50 KB e são a única prova de que o índice é realmente usado.
 
 # ---------------------------------------------------------------------
+# Relatório e pitch: NÃO pertencem a este repositório
+# ---------------------------------------------------------------------
+# Os dois foram refeitos fora do projeto. O repositório publica o painel e
+# o banco; um .docx ou um .pdf antigo publicado ao lado do painel passaria
+# a ser a versão "oficial" do trabalho.
+#
+# Os geradores (src/relatorio_docx.py, src/pitch_pdf.py) continuam
+# versionados: eles produzem o documento a partir dos markdowns. Só a
+# saída fica fora.
+docs/relatorio-final.docx
+docs/relatorio-final.pdf
+docs/pitch.pdf
+docs/pitch.html
+docs/pitch-roteiro.md
+
+# ---------------------------------------------------------------------
 # Estado de execução
 # ---------------------------------------------------------------------
 logs/

@@ -86,8 +86,8 @@ Tempo total: **~30 minutos** em um notebook comum.
 
 `docs/painel.html` — **arquivo único, 990 KB, abre por duplo clique**.
 
-Não é um app servidor: o pitch roda num notebook emprestado, sem rede, com
-projetor. Um servidor a mais seria um ponto de falha a mais. As fontes (Piazzolla
+Não é um app servidor: a apresentação roda num notebook emprestado, sem rede,
+com projetor. Um servidor a mais seria um ponto de falha a mais. As fontes (Piazzolla
 e Archivo) vão embutidas em base64, os dados em JSON, e não há nenhuma requisição
 de rede em tempo de execução. Funciona de um pendrive.
 
@@ -132,10 +132,12 @@ do Teorema CAP estão em
 | [`docs/07-limitacoes.md`](docs/07-limitacoes.md) | limites, cenário 100×, benchmark, aprendizados |
 | [`docs/08-declaracao-ia.md`](docs/08-declaracao-ia.md) | uso de IA declarado, o que foi revisado |
 | [`docs/dicionario-de-dados.md`](docs/dicionario-de-dados.md) | todos os campos, gerado do catálogo do banco |
-| [`docs/pitch-roteiro.md`](docs/pitch-roteiro.md) | roteiro de 10 minutos com 7 falantes |
-| [`docs/relatorio-final.docx`](docs/relatorio-final.docx) | relatório consolidado, editável no Word |
-| [`docs/relatorio-final.pdf`](docs/relatorio-final.pdf) | o mesmo relatório em PDF, para leitura |
-| [`docs/pitch.pdf`](docs/pitch.pdf) | slides |
+
+> **O relatório em Word e o pitch não estão no repositório.** Os dois foram
+> refeitos fora dele, e um arquivo antigo publicado ao lado do painel passaria
+> a ser a versão "oficial" do trabalho. O site publica **só o painel e o
+> banco**. O gerador do relatório continua aqui (`src/relatorio_docx.py`),
+> porque é ele que produz o documento a partir dos markdowns acima.
 
 ---
 
@@ -178,7 +180,7 @@ scripts/           pg.ps1 (cluster), regenerar.py, diagnósticos
 - Python 3.12+ (testado em 3.14.6)
 - Windows 10/11 com PowerShell 7 — o projeto também roda em Linux/macOS trocando
   `scripts/pg.ps1` por `initdb`/`pg_ctl` equivalentes
-- Microsoft Edge ou Chromium (só para **regerar** os PDFs de relatório e pitch)
+- Microsoft Edge ou Chromium (só para **regerar** o painel e medir a interface)
 - Nenhuma dependência de rede em tempo de execução
 
 ### Onde ficam os dados do cluster
@@ -250,6 +252,11 @@ Dois passos que o código **não** pode fazer sozinho:
    O primeiro comando gera `docs/relatorio-final.docx`. O segundo abre o
    arquivo no Word, atualiza o sumário e informa a contagem de páginas.
    Para o PDF, exporte pelo próprio Word (Arquivo → Salvar como → PDF).
+
+   > O Word e o PDF **não são publicados no site**, e não entram no Git.
+   > Depois de gerar, mova os dois para fora de `docs/` — senão o próximo
+   > `git add -A` os recoloca no repositório. `scripts/verificar_index.js`
+   > falha se um link para eles voltar à página de entrada.
 
 2. **Anexar a autorização da professora** para o grupo de 7. Salve como
    `docs/autorizacao-grupo.pdf` (ou `.png`). Se o arquivo existir, ele entra

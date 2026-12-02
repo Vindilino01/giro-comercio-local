@@ -2,6 +2,14 @@
 
 Roda as verificacoes e imprime um checklist final. Serve tanto para o
 grupo saber o que fazer quanto para responder "esta pronto?" com fatos.
+
+O QUE MUDOU
+-----------
+O relatorio em Word e o pitch sairam do repositorio: os dois foram
+refeitos fora dele. Este checklist conferia o PDF do relatorio e o
+pitch.pdf, e passou a falhar por arquivo ausente. Agora ele confere o que
+o repositorio publica (o painel e o banco) e as sete secoes do edital nos
+markdowns que as produzem.
 """
 
 import re
@@ -9,10 +17,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pymupdf
-
 RAIZ = Path(__file__).parent.parent
 DOCS = RAIZ / "docs"
+
+# As sete secoes do edital, no arquivo que as escreve.
+SECOES = [
+    ("4.1 Problema e visao", "01-problema.md"),
+    ("4.2 Diagnostico dos dados", "02-diagnostico.md"),
+    ("4.3 Escolha do banco", "03-escolha-banco.md"),
+    ("4.4 Modelagem", "04-modelagem.md"),
+    ("4.5 Qualidade e governanca", "05-qualidade.md"),
+    ("4.6 Prova de conceito", "06-prova-conceito.md"),
+    ("4.7 Limitacoes e proximos passos", "07-limitacoes.md"),
+]
 
 
 def titulo(t: str) -> None:
@@ -24,48 +41,33 @@ def item(ok: bool, texto: str, detalhe: str = "") -> None:
     print(f"  [{marca}] {texto}" + (f"  ({detalhe})" if detalhe else ""))
 
 
-titulo("ENTREGAVEIS")
+titulo("O QUE O REPOSITORIO PUBLICA")
 
-pdf = DOCS / "relatorio-final.pdf"
-pitch = DOCS / "pitch.pdf"
 painel = DOCS / "painel.html"
+banco = DOCS / "banco.html"
+indice = DOCS / "index.html"
 
-item(pdf.exists(), "relatorio-final.pdf",
-     f"{pdf.stat().st_size / 1024 / 1024:.1f} MB" if pdf.exists() else "")
-item(pitch.exists(), "pitch.pdf",
-     f"{pitch.stat().st_size / 1024 / 1024:.2f} MB" if pitch.exists() else "")
 item(painel.exists(), "painel.html",
      f"{painel.stat().st_size / 1024:.0f} KB" if painel.exists() else "")
+item(banco.exists(), "banco.html",
+     f"{banco.stat().st_size / 1024:.0f} KB" if banco.exists() else "")
+item(indice.exists(), "index.html (porta de entrada do Pages)")
 
-# --- secoes obrigatorias no PDF
-if pdf.exists():
-    t = "\n".join(p.get_text() for p in pymupdf.open(pdf))
-    titulo("SECOES DO EDITAL NO PDF")
-    for rotulo, padrao in [
-        ("4.1 Problema e visao", "4.1"),
-        ("4.2 Diagnostico dos dados", "4.2"),
-        ("4.3 Escolha do banco", "4.3"),
-        ("4.4 Modelagem", "4.4"),
-        ("4.5 Qualidade e governanca", "4.5"),
-        ("4.6 Prova de conceito", "4.6"),
-        ("4.7 Limitacoes e proximos passos", "4.7"),
-    ]:
-        item(padrao in t, rotulo)
+for nome in ("relatorio-final.docx", "relatorio-final.pdf", "pitch.pdf", "pitch.html"):
+    item(not (DOCS / nome).exists(), f"{nome} fora do repositorio",
+         "correto: os dois foram refeitos fora dele" if not (DOCS / nome).exists() else "REAPARECEU")
 
-    titulo("EXIGENCIAS ADICIONAIS")
-    item("Referências" in t, "secao de referencias")
-    item(bool(re.search(r"declara..o de uso de .?i.?a", t, re.I)),
-         "declaracao de uso de IA (secao 2 do edital)")
+# --- secoes obrigatorias nos markdowns que produzem o relatorio
+titulo("SECOES DO EDITAL")
+for rotulo, arquivo in SECOES:
+    caminho = DOCS / arquivo
+    tem = caminho.exists() and len(caminho.read_text(encoding="utf-8")) > 500
+    item(tem, rotulo, arquivo)
 
-    # A capa usa letter-spacing no rotulo, entao o extrator de PDF
-    # devolve "I N T E G R A N T E S" com espaco entre as letras. Comparar
-    # a string crua dava falso OK: o PDF estava sem nomes e o checklist
-    # dizia que estava tudo certo.
-    compacto = re.sub(r"\s+", "", t).upper()
-    sem_nomes = "INTEGRANTESNÃOINFORMADOS" in compacto
-    item(not sem_nomes,
-         "capa com nome e RA dos integrantes",
-         "preencha docs/integrantes.md e regenere o PDF" if sem_nomes else "ok")
+titulo("EXIGENCIAS ADICIONAIS")
+refs = (DOCS / "referencias.md").read_text(encoding="utf-8")
+item("Gruen" in refs, "secao de referencias")
+item((DOCS / "08-declaracao-ia.md").exists(), "declaracao de uso de IA (secao 2 do edital)")
 
 titulo("PENDENCIAS QUE DEPENDEM DE VOCES")
 autorizacao = list(DOCS.glob("autorizacao-grupo.*"))
@@ -86,7 +88,8 @@ checagens = [
     ("painel x banco (18)", [sys.executable, "dashboard/verificar.py"]),
     ("runtime do painel (15)", ["node", "scripts/verificar_painel.js"]),
     ("gate de confianca", ["node", "scripts/testar_gate_confianca.js"]),
-    ("PDF sem afirmacao obsoleta", [sys.executable, "scripts/conferir_pdf_obsoleto.py"]),
+    ("explorador do banco (16)", ["node", "scripts/verificar_explorador.js"]),
+    ("pagina de entrada", ["node", "scripts/verificar_index.js"]),
 ]
 
 for rotulo, cmd in checagens:

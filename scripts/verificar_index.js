@@ -6,9 +6,17 @@
 // ou um numero errado aqui e o primeiro (e talvez unico) contato de quem
 // avalia o projeto. Tres coisas precisam valer:
 //
-//   1. os quatro links levam a arquivos que existem;
+//   1. os links levam a arquivos que existem;
 //   2. os quatro numeros batem com o painel;
 //   3. a pagina nao rola na horizontal em 360px de largura.
+//
+// O SITE PUBLICA DUAS COISAS: O PAINEL E O BANCO
+// ----------------------------------------------
+// O relatorio em Word e o pitch sairam do repositorio de proposito - os
+// dois foram refeitos fora dele, e um arquivo velho publicado ao lado do
+// painel passa a ser a versao "oficial" do trabalho. A pagina de entrada
+// aponta so para painel.html e banco.html. Este teste guarda essa regra:
+// se alguem recolocar um link para relatorio ou pitch, ele falha.
 //
 // Uso: node scripts/verificar_index.js
 
@@ -34,6 +42,12 @@ function ok(nome, cond, detalhe) {
     const existe = fs.existsSync(path.join(DOCS, alvo));
     if (!ok(`link ${alvo}`, existe, existe ? 'existe' : 'ARQUIVO AUSENTE')) falhas++;
   }
+
+  // ---- 1b. o site publica apenas painel e banco ----
+  const publicaveis = new Set([...alvos].filter((a) => !a.startsWith('http')));
+  const proibidos = [...publicaveis].filter((a) => /relatorio|pitch|docx|\.pdf$/i.test(a));
+  if (!ok('sem link para relatorio ou pitch', proibidos.length === 0,
+    proibidos.join(' | ') || 'nenhum')) falhas++;
 
   const b = await p.launch({
     executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
