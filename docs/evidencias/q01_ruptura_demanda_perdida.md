@@ -40,7 +40,7 @@
 --   na primeira execucao (0 rupturas).
 --
 -- KPI: taxa de ruptura (% SKU-dia) e receita perdida estimada (R$).
--- BENCHMARK: 8,3% global (Nielsen), 10-12% no Brasil (Neogrid).
+-- BENCHMARK: 8,3% global (Gruen, Corsten e Bharadwaj, 2002), 10-12% no Brasil (Neogrid).
 -- =====================================================================
 
 WITH parametros AS (

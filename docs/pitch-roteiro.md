@@ -197,7 +197,8 @@ entendimento de negócio, não só de SQL.
 **(3) Curva ABC — 20 s**
 
 > Esta é a prova técnica: window function acumulando receita sem self-join. Em
-> 4,1 milhões de linhas, é a diferença entre 70 milissegundos e vários segundos.
+> 4,1 milhões de linhas, roda em meio segundo — um self-join faria a mesma conta
+> em vários segundos.
 
 **Fecho da demo — 15 s**
 
@@ -279,9 +280,10 @@ O professor vai perguntar.
 ### "Os dados são reais?"
 
 > Não, são sintéticos e declaramos isso. Calibramos com benchmarks públicos:
-> ruptura de 8,3% (Nielsen), curva ABC 20/80, ticket médio de mercadinho. O
-> gerador está no repositório e é determinístico. A limitação está na seção 4.7,
-> e o próximo passo é rodar sobre o dataset público Favorita.
+> ruptura de 8,3% (Gruen, Corsten e Bharadwaj, 2002), curva ABC 20/80, ticket
+> médio de mercadinho. O gerador está no repositório e é determinístico. A
+> limitação está na seção 4.7, e o próximo passo é rodar sobre o dataset
+> público Favorita.
 
 ### "Como garantem que o recall de 95% é real?"
 

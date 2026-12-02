@@ -4137,10 +4137,15 @@ function renderDateline() {
   // Barra de contexto: numeros de escala do arquivo, nao de gestao. O dono
   // nao decide nada com "6,3 milhoes de linhas carregadas", mas isso diz a
   // ele (e a banca) de quanto historico a sugestao saiu.
+  //
+  // CUPOM != ITEM. O fato tem uma linha por item vendido (4.134.291), e um
+  // cupom pode ter varias linhas. Dizer "4 milhoes de cupons" inflava o
+  // numero em 7,6x e contradizia o observado: a tabela prata.venda tem
+  // 545.093 cupons. Agora cada numero aparece com o nome certo.
   el("dateline").innerHTML =
     `<span><strong>${DADOS.lojas.length}</strong> lojas</span>` +
     `<span><strong>${fmtInt(r.skus)}</strong> produtos diferentes</span>` +
-    `<span><strong>${fmtInt(r.linhas_venda)}</strong> cupons no histórico</span>` +
+    `<span><strong>${fmtInt(r.cupons)}</strong> cupons no histórico</span>` +
     `<span>de <strong>${fmtMes(meses[0])}</strong> a <strong>${fmtMes(meses[meses.length - 1])}</strong></span>`;
 
   el("ref-data").textContent = fmtData(r.fim);

@@ -50,7 +50,7 @@ SLIDES: list[dict] = [
             ("numeros", [
                 ("10–12%", "das vendas perdidas por ruptura no varejo brasileiro<br><small>Neogrid, 2020–2024</small>"),
                 ("2,79%", "de perda média de estoque no supermercado<br><small>ABRAPPE</small>"),
-                ("8,3%", "de ruptura média global<br><small>Nielsen</small>"),
+                ("8,3%", "de ruptura média global<br><small>Gruen et al., 2002</small>"),
             ]),
         ],
         "fecho": "O dado para decidir já existe no PDV. Só não é usado.",
@@ -183,7 +183,7 @@ SLIDES: list[dict] = [
             ("2", "**Sugestão de compra** — o que comprar hoje",
              "previsão + lead time + estoque de segurança + selo"),
             ("3", "**Curva ABC** — window function em 4,1M linhas",
-             "70 ms, sem self-join"),
+             "meio segundo, sem self-join"),
         ],
         "rodape": "Views materializadas em ms; varreduras do fato em segundos · EXPLAIN ANALYZE em docs/evidencias/",
     },

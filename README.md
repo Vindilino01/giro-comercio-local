@@ -267,8 +267,8 @@ node scripts/verificar_painel.js         # 15 verificacoes de runtime
 
 ## Referências
 
-O relatório fecha com uma seção de referências (`docs/referencias.md`): Nielsen,
-Neogrid, ABRAS, Sebrae, LGPD, documentação do PostgreSQL 18, Kimball, Kleppmann,
-DAMA-DMBOK, Hyndman e a literatura de gestão de estoque. Os números do próprio
-projeto não estão lá — eles vêm do banco e ficam em `docs/evidencias/`, cada um
+O relatório fecha com uma seção de referências (`docs/referencias.md`): Gruen,
+Neogrid, ABRAS, ABRAPPE, Sebrae, LGPD, documentação do PostgreSQL 18, Kimball,
+Kleppmann, DAMA-DMBOK, Hyndman e a literatura de gestão de estoque. Os números do
+próprio projeto não estão lá — eles vêm do banco e ficam em `docs/evidencias/`, cada um
 com o comando que o reproduz.

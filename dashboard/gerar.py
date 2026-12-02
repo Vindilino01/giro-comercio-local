@@ -127,6 +127,7 @@ def coletar(conn: psycopg.Connection) -> dict:
         SELECT max(data_venda) AS fim,
                min(data_venda) AS inicio,
                count(*)        AS linhas_venda,
+               count(DISTINCT venda_id) AS cupons,
                count(DISTINCT loja_id)    AS lojas,
                count(DISTINCT produto_id) AS skus,
                count(DISTINCT data_venda) AS dias

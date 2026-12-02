@@ -27,6 +27,7 @@ PROIBIDOS = [
     (r"7\.? ?alternativas", "sao 8", "8 alternativas"),
     (r"1.90 ms", "Q09 leva 3,6 s", "1 ms a 3,6 s"),
     (r"70 ms e v.rios", "Q03 leva 1,27 s", "1,27 s"),
+    (r"70 ms, sem self-join", "Q03 leva 0,5-1,3 s", "meio segundo"),
     (r"INTEGRANTES N.O INFORMADOS", "capa sem nomes", "preencher integrantes.md"),
 ]
 
